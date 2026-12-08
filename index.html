@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hao! — Chinese Picture Quiz V1</title>
+<meta name="description" content="Learn Chinese with picture cards. See a big character, picture the story, pick 1 of 5. No typing, no pinyin tables.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="logo-row">
+      <span class="logo-char" aria-hidden="true">好</span>
+      <div class="logo-text">
+        <h1>Hao! Chinese Picture Quiz</h1>
+        <p>See the picture &bull; Pick 1 of 5 &bull; No typing</p>
+      </div>
+    </div>
+    <div class="stats" aria-label="Your all-time progress">
+      <span class="pill" title="Total correct answers on this device">⭐ <b id="lifetimeScore">0</b> correct</span>
+      <span class="pill" title="Best run of correct answers in a row">🔥 Best streak: <b id="lifetimeBest">0</b></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= QUIZ CARD ======================= -->
+    <section id="quizCard" class="card" aria-label="Quiz card">
+      <div class="progress-row">
+        <div class="progress-track" role="progressbar" aria-label="Cards mastered this round" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">Mastered 0 / 10</span>
+        <span class="streak-chip" id="sessionStreak" title="Correct in a row right now">🔥 0</span>
+      </div>
+
+      <div class="story-bubble" id="storyBubble">👩 + 👦 = 👍</div>
+
+      <button type="button" id="bigChar" class="big-char" title="Tap to hear it" aria-label=" Hear this Chinese word">好</button>
+      <p class="tap-hear">👆 Tap the big character to hear it</p>
+
+      <div class="action-row">
+        <button type="button" id="hearBtn" class="action-btn hear">🔊 Hear it</button>
+        <button type="button" id="sayBtn" class="action-btn say">🎤 Say it</button>
+      </div>
+      <p class="say-result" id="sayResult" role="status"></p>
+
+      <h2 class="question">What does it mean?</h2>
+
+      <div id="options" class="options" role="group" aria-label="Choose one of five answers"></div>
+
+      <button type="button" id="hintBtn" class="hint-btn" aria-expanded="false" aria-controls="hintBox">💡 Show hint</button>
+      <div id="hintBox" class="hint-box" hidden></div>
+
+      <div id="feedbackBox" class="feedback" hidden aria-live="polite">
+        <p class="feedback-title" id="feedbackTitle"></p>
+        <p class="feedback-detail" id="feedbackDetail"></p>
+      </div>
+
+      <button type="button" id="nextBtn" class="next-btn" hidden>Next card →</button>
+    </section>
+
+    <!-- ======================= END SCREEN ======================= -->
+    <section id="endScreen" class="card end" hidden aria-label="Round finished">
+      <div class="end-emoji" aria-hidden="true">🏆</div>
+      <h2 id="endTitle">You did it!</h2>
+      <p id="endStats"></p>
+      <p class="end-sub">Tap any card below to hear it again.</p>
+      <div id="masteredGrid" class="mastered-grid"></div>
+      <button type="button" id="againBtn" class="next-btn">▶ Play again — 10 new cards</button>
+      <button type="button" id="reviewBtn" class="review-btn" hidden>↩ Practice the ones I missed</button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>How to play: look at the big character, picture the story,<br>tap a hint if stuck, then pick 1 of 5. Wrong cards come back later!</p>
+    <p class="foot-small">V1 &bull; Progress is saved on this device only &bull; Works offline (voice &amp; mic need your device/browser support)</p>
+    <button type="button" id="resetBtn" class="reset-btn">Reset my progress</button>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
