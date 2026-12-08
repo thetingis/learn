@@ -115,7 +115,7 @@ function sayResult(msg) { $("sayResult").textContent = msg; }
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (!SpeechRecognition) $("sayBtn").hidden = true; // needs Chrome/Edge + mic permission on HTTPS/localhost
 
-function sayIt() {
+function sayIt(onMatch) {
   if (!SpeechRecognition) return;
   const btn = $("sayBtn");
   let rec;
@@ -132,6 +132,7 @@ function sayIt() {
     const heard = String(event.results[0][0].transcript || "").replace(/[，。！？、\s]/g, "");
     if (heard === current.char || heard.includes(current.char)) {
       sayResult("🎤🎉 Perfect! I heard: " + heard);
+      if (typeof onMatch === "function") onMatch(); // Saying test: mic confirms the answer
     } else {
       sayResult("🎤 I heard “" + heard + "” — try again and copy the voice!");
     }
@@ -158,6 +159,23 @@ let roundCorrect = 0;
 let roundQuestions = 0;
 const LETTERS = ["A", "B", "C", "D", "E"];
 
+/* test types: writing = see character → pick meaning
+   sound = hear word → pick character
+   saying = see character → say it out loud
+   random = a random one of the three on every card */
+let mode = "writing";
+let effectiveMode = "writing";
+const MODE_LABELS = {
+  writing: "✍️ Writing test — read the character",
+  sound: "👂 Sound test — listen, then find the character",
+  saying: "🎤 Saying test — read it out loud"
+};
+function pickEffectiveMode() {
+  if (mode !== "random") return mode;
+  const three = ["writing", "sound", "saying"];
+  return three[Math.floor(Math.random() * three.length)];
+}
+
 function makeOptions(card) {
   const sameGroup = shuffle(CARDS.filter(c => c !== card && c.category === card.category));
   const others = shuffle(CARDS.filter(c => c !== card && c.category !== card.category));
@@ -180,26 +198,85 @@ function updateProgress() {
 function renderCard() {
   current = queue[0];
   answered = false;
+  effectiveMode = pickEffectiveMode();
+  const isSound = effectiveMode === "sound";
+  const isSaying = effectiveMode === "saying";
+
   $("endScreen").hidden = true;
   $("quizCard").hidden = false;
 
-  $("storyBubble").innerHTML = current.story;
-  $("bigChar").textContent = current.char;
+  $("modeChip").textContent = mode === "random"
+    ? "🎲 Random test · " + MODE_LABELS[effectiveMode]
+    : MODE_LABELS[effectiveMode];
+
+  // Prompt area per test type.
+  // Writing: character only — NO emoji story, so you truly have to read it.
+  // Sound:   speaker only — the character is hidden until you answer.
+  // Saying:  character shown, your job is to say it out loud.
+  const bubble = $("storyBubble");
+  if (isSound) {
+    bubble.hidden = false;
+    bubble.innerHTML = "👂 Listen carefully…<br><small>Tap 🔊, then pick the character you heard</small>";
+  } else if (isSaying) {
+    bubble.hidden = false;
+    bubble.innerHTML = "🎤 Say this character out loud!";
+  } else {
+    bubble.hidden = true;
+  }
+
+  const big = $("bigChar");
+  big.textContent = isSound ? "🔊" : current.char;
+  big.classList.toggle("listen-big", isSound);
+  big.setAttribute("aria-label", isSound ? "Hear the word" : "Hear this Chinese word: " + current.char);
+  $("tapHear").textContent = isSound
+    ? "👆 Tap 🔊 to hear the word"
+    : isSaying
+      ? "Read it, then tap 🎤 Say it — or just say it out loud"
+      : "👆 Tap the big character to hear it";
+  $("questionTitle").textContent = isSound
+    ? "Which character did you hear?"
+    : isSaying
+      ? "Say it out loud! 🎤"
+      : "What does it mean?";
   sayResult("");
+
+  // Saying test uses the self-check panel instead of the 5 buttons.
+  $("sayingPanel").hidden = !isSaying;
+  $("sayRightBtn").disabled = false;
+  $("sayWrongBtn").disabled = false;
 
   const wrap = $("options");
   wrap.innerHTML = "";
-  makeOptions(current).forEach((opt, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "option-btn";
-    b.dataset.char = opt.char;
-    b.innerHTML = '<span class="opt-letter">' + LETTERS[i] + '</span>' +
-                  '<span class="opt-emoji">' + opt.emoji + '</span>' +
-                  '<span>' + opt.meaning + '</span>';
-    b.addEventListener("click", () => choose(b, opt));
-    wrap.appendChild(b);
-  });
+  if (!isSaying) {
+    makeOptions(current).forEach((opt, i) => {
+      const row = document.createElement("div");
+      row.className = "option-row";
+
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "option-btn" + (isSound ? " char-option" : "");
+      b.dataset.char = opt.char;
+      b.innerHTML = isSound
+        ? '<span class="opt-letter">' + LETTERS[i] + '</span><span class="opt-char">' + opt.char + '</span>'
+        : '<span class="opt-letter">' + LETTERS[i] + '</span>' +
+          '<span class="opt-emoji">' + opt.emoji + '</span>' +
+          '<span>' + opt.meaning + '</span>';
+      b.addEventListener("click", () => choose(b, opt));
+      row.appendChild(b);
+
+      if (isSound) {
+        // little speaker on every option, so you can compare candidate sounds
+        const hb = document.createElement("button");
+        hb.type = "button";
+        hb.className = "option-hear";
+        hb.textContent = "🔊";
+        hb.setAttribute("aria-label", "Hear option " + LETTERS[i]);
+        hb.addEventListener("click", () => speak(opt.char));
+        row.appendChild(hb);
+      }
+      wrap.appendChild(row);
+    });
+  }
 
   // hint starts closed, underneath the options
   $("hintBox").hidden = true;
@@ -210,26 +287,40 @@ function renderCard() {
   $("feedbackBox").hidden = true;
   $("nextBtn").hidden = true;
   updateProgress();
+
+  // Sound test: play the word once automatically.
+  if (isSound) {
+    const heardChar = current.char;
+    setTimeout(() => { if (current && current.char === heardChar && !answered) speak(heardChar); }, 350);
+  }
 }
 
-/* ---------------- answering ---------------- */
-function choose(btn, opt) {
+/* ---------------- answering ----------------
+   One scoring path for every test type:
+   - Writing/Sound: choose() passes the picked card (or null in Saying)
+   - Saying: the mic match, or the honest ✅/↩ buttons, call finishAnswer */
+function finishAnswer(isCorrect, chosenOpt) {
   if (answered || !current) return;
   answered = true;
   roundQuestions++;
 
-  const buttons = Array.from($("options").children);
-  buttons.forEach(b => {
-    b.disabled = true;
+  // freeze every button on the card, and highlight the right option if there is one
+  Array.from($("options").querySelectorAll("button")).forEach(b => { b.disabled = true; });
+  Array.from($("options").querySelectorAll(".option-btn")).forEach(b => {
     if (b.dataset.char === current.char) b.classList.add("correct");
-    else if (b !== btn) b.classList.add("dim");
+    else if (!(chosenOpt && b.dataset.char === chosenOpt.char)) b.classList.add("dim");
   });
+  if (!isCorrect && chosenOpt) {
+    const wrongBtn = $("options").querySelector('.option-btn[data-char="' + chosenOpt.char + '"]');
+    if (wrongBtn) wrongBtn.classList.add("wrong");
+  }
+  $("sayRightBtn").disabled = true;
+  $("sayWrongBtn").disabled = true;
 
   const fb = $("feedbackBox");
   fb.hidden = false;
 
-  if (opt.char === current.char) {
-    btn.classList.add("correct");
+  if (isCorrect) {
     sessionStreak++;
     sessionBestStreak = Math.max(sessionBestStreak, sessionStreak);
     roundCorrect++;
@@ -246,8 +337,6 @@ function choose(btn, opt) {
       '<br>🔊 Sounds like "<b>' + current.sound + '</b>" — say it out loud!';
     speak(current.char); // hear it right after a correct answer
   } else {
-    btn.classList.remove("correct");
-    btn.classList.add("wrong");
     sessionStreak = 0;
     if (!missed.some(c => c.char === current.char)) missed.push(current);
     // come back again soon in this round
@@ -255,8 +344,11 @@ function choose(btn, opt) {
     queue.splice(Math.min(3, queue.length), 0, again);
     fb.className = "feedback bad";
     $("feedbackTitle").textContent = "Not quite — look at the green one 👀";
+    const firstLine = chosenOpt
+      ? 'You picked <b>' + chosenOpt.meaning + '</b> ' + chosenOpt.emoji + ", but "
+      : "That one goes back in the pile 🔁 — ";
     $("feedbackDetail").innerHTML =
-      'You picked <b>' + opt.meaning + '</b> ' + opt.emoji + ", but " +
+      firstLine +
       '<span class="fb-char">' + current.char + '</span> = <b>' + current.meaning + '</b> ' + current.emoji +
       "<br>💡 " + current.hint +
       "<br>It will come back in a few cards — you've got this! 💪";
@@ -270,6 +362,10 @@ function choose(btn, opt) {
   next.hidden = false;
   next.textContent = queue.length === 0 ? "🏆 Finish round" : "Next card →";
   next.focus();
+}
+
+function choose(btn, opt) {
+  finishAnswer(opt.char === current.char, opt);
 }
 
 /* ---------------- end of round ---------------- */
@@ -319,7 +415,16 @@ function startRound(cards) {
 /* ---------------- wiring ---------------- */
 $("bigChar").addEventListener("click", () => { if (current) speak(current.char); });
 $("hearBtn").addEventListener("click", () => { if (current) speak(current.char); });
-$("sayBtn").addEventListener("click", sayIt);
+$("sayBtn").addEventListener("click", () => {
+  // In the Saying test, a mic match counts as a correct answer.
+  const onMatch = (effectiveMode === "saying" && !answered) ? () => finishAnswer(true, null) : null;
+  sayIt(onMatch);
+});
+
+// Saying test self-check (works even where the mic doesn't):
+// say it out loud for real, then be honest about how it went.
+$("sayRightBtn").addEventListener("click", () => finishAnswer(true, null));
+$("sayWrongBtn").addEventListener("click", () => finishAnswer(false, null));
 
 $("hintBtn").addEventListener("click", () => {
   const box = $("hintBox");
@@ -332,6 +437,21 @@ $("hintBtn").addEventListener("click", () => {
 $("nextBtn").addEventListener("click", () => {
   if (queue.length === 0) showEnd();
   else renderCard();
+});
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll(".mode-tab").forEach(tab => {
+    const on = tab.dataset.mode === m;
+    tab.classList.toggle("active", on);
+    tab.setAttribute("aria-pressed", String(on));
+  });
+}
+document.querySelectorAll(".mode-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    setMode(tab.dataset.mode);
+    startRound(shuffle(CARDS).slice(0, ROUND_SIZE));
+  });
 });
 
 $("againBtn").addEventListener("click", () => startRound(shuffle(CARDS).slice(0, ROUND_SIZE)));
@@ -353,7 +473,7 @@ document.addEventListener("keydown", (e) => {
     let idx = keys.indexOf(k);
     if (idx === -1) idx = letters.indexOf(k);
     if (idx >= 0) {
-      const btn = $("options").children[idx];
+      const btn = $("options").querySelectorAll(".option-btn")[idx];
       if (btn) btn.click();
     }
   } else if (e.key === "Enter" && !$("nextBtn").hidden) {
@@ -364,4 +484,5 @@ document.addEventListener("keydown", (e) => {
 
 /* ---------------- go ---------------- */
 saveLifetime();
+setMode("writing"); // default: prove you can actually read the characters
 startRound(shuffle(CARDS).slice(0, ROUND_SIZE));

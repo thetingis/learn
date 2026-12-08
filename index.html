@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hao! — Chinese Picture Quiz V1</title>
+<title>Hao! — Chinese Picture Quiz V1.1</title>
 <meta name="description" content="Learn Chinese with picture cards. See a big character, picture the story, pick 1 of 5. No typing, no pinyin tables.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -25,6 +25,14 @@
   </header>
 
   <main>
+    <!-- ======================= TEST TYPE PICKER ======================= -->
+    <nav class="mode-tabs" aria-label="Choose test type">
+      <button type="button" class="mode-tab active" data-mode="writing" aria-pressed="true"><span class="mode-emoji">✍️</span>Writing</button>
+      <button type="button" class="mode-tab" data-mode="sound" aria-pressed="false"><span class="mode-emoji">👂</span>Sound</button>
+      <button type="button" class="mode-tab" data-mode="saying" aria-pressed="false"><span class="mode-emoji">🎤</span>Saying</button>
+      <button type="button" class="mode-tab" data-mode="random" aria-pressed="false"><span class="mode-emoji">🎲</span>Random</button>
+    </nav>
+
     <!-- ======================= QUIZ CARD ======================= -->
     <section id="quizCard" class="card" aria-label="Quiz card">
       <div class="progress-row">
@@ -35,10 +43,12 @@
         <span class="streak-chip" id="sessionStreak" title="Correct in a row right now">🔥 0</span>
       </div>
 
+      <p class="mode-chip" id="modeChip">✍️ Writing test — read the character</p>
+
       <div class="story-bubble" id="storyBubble">👩 + 👦 = 👍</div>
 
-      <button type="button" id="bigChar" class="big-char" title="Tap to hear it" aria-label=" Hear this Chinese word">好</button>
-      <p class="tap-hear">👆 Tap the big character to hear it</p>
+      <button type="button" id="bigChar" class="big-char" title="Tap to hear it" aria-label="Hear this Chinese word">好</button>
+      <p class="tap-hear" id="tapHear">👆 Tap the big character to hear it</p>
 
       <div class="action-row">
         <button type="button" id="hearBtn" class="action-btn hear">🔊 Hear it</button>
@@ -46,9 +56,17 @@
       </div>
       <p class="say-result" id="sayResult" role="status"></p>
 
-      <h2 class="question">What does it mean?</h2>
+      <h2 class="question" id="questionTitle">What does it mean?</h2>
 
       <div id="options" class="options" role="group" aria-label="Choose one of five answers"></div>
+
+      <div id="sayingPanel" class="saying-panel" hidden>
+        <p>🎤 Tap <b>Say it</b> above and read the character out loud — or just say it yourself. Then be honest:</p>
+        <div class="say-grade-row">
+          <button type="button" id="sayRightBtn" class="say-grade right">✅ I said it right</button>
+          <button type="button" id="sayWrongBtn" class="say-grade wrong">↩ Not yet</button>
+        </div>
+      </div>
 
       <button type="button" id="hintBtn" class="hint-btn" aria-expanded="false" aria-controls="hintBox">💡 Show hint</button>
       <div id="hintBox" class="hint-box" hidden></div>
@@ -74,8 +92,8 @@
   </main>
 
   <footer class="foot">
-    <p>How to play: look at the big character, picture the story,<br>tap a hint if stuck, then pick 1 of 5. Wrong cards come back later!</p>
-    <p class="foot-small">V1 &bull; Progress is saved on this device only &bull; Works offline (voice &amp; mic need your device/browser support)</p>
+    <p>✍️ Writing: read the character, pick its meaning.<br>👂 Sound: hear the word, pick the character. 🎤 Saying: read it out loud.<br>🎲 Random: any of the three. Wrong cards come back later!</p>
+    <p class="foot-small">V1.1 &bull; 30 words &bull; Progress is saved on this device only &bull; Voice &amp; mic need your device/browser support</p>
     <button type="button" id="resetBtn" class="reset-btn">Reset my progress</button>
   </footer>
 

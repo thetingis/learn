@@ -14,6 +14,15 @@ tables, no typing. Built for one person (you), ready to host free.
 6. Get it wrong and the card **comes back a few cards later** until you master it.
    Finish a round of 10, then play again or practice only the ones you missed.
 
+### Four test types (tabs at the top)
+
+- ✍️ **Writing** — character only, no picture help: read it, pick its meaning from 5.
+- 👂 **Sound** — hear the word (auto-plays, tap 🔊 to replay), pick the correct character from 5. Each option has its own 🔊 so you can compare sounds.
+- 🎤 **Saying** — character shown: say it out loud. The mic (Chrome/Edge) checks you, or be honest with the ✅ / ↩ self-check buttons.
+- 🎲 **Random** — every card is secretly one of the three above.
+
+The picture story is now a *hint you open*, not a giveaway on screen — so you find out if you can really read the characters.
+
 - 30 beginner words: greetings, people, China/America, food & money, time, actions
 - Progress (total correct + best streak) is saved in your browser on this device
 - No account, no server, no build step — plain HTML/CSS/JS

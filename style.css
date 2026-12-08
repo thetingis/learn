@@ -3,6 +3,9 @@
 
 * { box-sizing: border-box; }
 
+/* the hidden attribute must always win, even over display:flex below */
+[hidden] { display: none !important; }
+
 :root {
   --red: #e63946;
   --red-dark: #c1121f;
@@ -221,6 +224,63 @@ body {
   font: inherit; font-size: .85rem; color: var(--muted);
   background: none; border: 0; text-decoration: underline; cursor: pointer;
 }
+
+/* ---------- test type tabs (Writing / Sound / Saying / Random) ---------- */
+.mode-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.mode-tab {
+  font: inherit; font-weight: 800; font-size: .98rem;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: #fff; color: var(--ink);
+  border: 3px solid #f1e3c6; border-radius: 18px;
+  padding: 10px 4px; cursor: pointer;
+  transition: transform .1s ease, background .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mode-tab:active { transform: scale(.96); }
+.mode-tab .mode-emoji { font-size: 1.5rem; }
+.mode-tab.active { background: var(--red); border-color: var(--red-dark); color: #fff; box-shadow: 0 3px 0 var(--red-dark); }
+
+.mode-chip {
+  width: fit-content; margin: 0 auto 12px;
+  background: #eef6ff; color: #1d5fa8;
+  border-radius: 999px; padding: 6px 16px;
+  font-weight: 800; font-size: .95rem; text-align: center;
+}
+
+/* sound mode: the big tap target is a speaker, not the character */
+.big-char.listen-big { font-size: clamp(4.5rem, 22vw, 6.5rem); padding: 14px 22px; }
+.story-bubble small { font-size: .62em; font-weight: 600; color: var(--muted); }
+
+/* sound mode options: character buttons + a little speaker per option */
+.option-row { display: flex; gap: 10px; align-items: stretch; }
+.option-row .option-btn { flex: 1; }
+.char-option { font-family: var(--char-font); justify-content: center; }
+.char-option .opt-char { flex: 1; text-align: center; font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+.option-hear {
+  flex: 0 0 58px;
+  font-size: 1.35rem;
+  background: var(--gold-soft); border: 3px solid var(--gold); border-radius: 18px;
+  cursor: pointer;
+}
+.option-hear:active { transform: scale(.94); }
+.option-hear:disabled { opacity: .5; cursor: default; }
+
+/* saying mode self-check panel */
+.saying-panel {
+  background: var(--gold-soft); border: 2px dashed var(--gold); border-radius: 18px;
+  padding: 16px; text-align: center; font-size: 1.02rem; line-height: 1.45;
+}
+.saying-panel p { margin: 0; }
+.say-grade-row { display: flex; gap: 10px; margin-top: 14px; }
+.say-grade {
+  flex: 1; font: inherit; font-weight: 800; font-size: 1.08rem;
+  border-radius: 16px; padding: 16px 10px; cursor: pointer; border: 3px solid transparent;
+  transition: transform .1s ease;
+}
+.say-grade:active:not(:disabled) { transform: scale(.97); }
+.say-grade.right { background: var(--green); color: #063; box-shadow: 0 3px 0 #049e75; }
+.say-grade.wrong { background: #fff; border-color: var(--red); color: var(--red-dark); }
+.say-grade:disabled { opacity: .5; cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
