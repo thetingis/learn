@@ -282,6 +282,30 @@ body {
 .say-grade.wrong { background: #fff; border-color: var(--red); color: var(--red-dark); }
 .say-grade:disabled { opacity: .5; cursor: default; }
 
+/* ---------- level tabs (1 Must-Know → 2 Daily Life → 3 Out & About → 4 Sentences) ---------- */
+.level-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+.level-tab {
+  font: inherit; font-weight: 800;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: #fff; color: var(--ink);
+  border: 3px solid #f1e3c6; border-radius: 18px;
+  padding: 10px 4px 8px; cursor: pointer;
+  transition: transform .1s ease, background .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.level-tab:active { transform: scale(.96); }
+.level-tab .level-emoji { font-size: 1.45rem; line-height: 1.1; }
+.level-tab .level-name { font-size: .82rem; line-height: 1.2; text-align: center; }
+.level-tab .level-prog { font-size: .72rem; background: var(--gold-soft); border-radius: 999px; padding: 2px 9px; }
+.level-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.level-tab.active .level-prog { background: var(--gold); color: #4a3200; }
+.level-tab.locked { opacity: .72; }
+.level-hint { text-align: center; color: var(--red-dark); font-weight: 800; margin: 2px 0 12px; font-size: .95rem; line-height: 1.4; }
+
+/* long words & sentences shrink to fit */
+.big-char.phrase-char { font-size: clamp(2rem, 9vw, 3.4rem); line-height: 1.4; padding: 6px 4px; }
+.char-option .opt-char { font-size: clamp(1.1rem, 5.2vw, 1.9rem); }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

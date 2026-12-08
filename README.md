@@ -23,7 +23,17 @@ tables, no typing. Built for one person (you), ready to host free.
 
 The picture story is now a *hint you open*, not a giveaway on screen — so you find out if you can really read the characters.
 
-- 30 beginner words: greetings, people, China/America, food & money, time, actions
+### Levels — at your pace, one level at a time
+
+- 🌱 **Level 1 — Must-Know 30:** greetings, people, food & money, time basics
+- 🏠 **Level 2 — Daily Life 30:** family, numbers 1–10, time of day, daily routine
+- 🧭 **Level 3 — Out & About 30:** directions, shopping & food, transport, help & health
+- 💬 **Level 4 — Sentences 30:** full everyday sentences built from Levels 1–3 words
+
+Rounds serve your not-yet-mastered words first, so a level finishes in a few rounds.
+A level unlocks when all 30 words of the level before it are mastered (saved per level in your browser).
+
+- 120 beginner words & sentences total
 - Progress (total correct + best streak) is saved in your browser on this device
 - No account, no server, no build step — plain HTML/CSS/JS
 

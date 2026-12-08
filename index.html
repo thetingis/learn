@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hao! — Chinese Picture Quiz V1.1</title>
+<title>Hao! — Chinese Picture Quiz V1.2</title>
 <meta name="description" content="Learn Chinese with picture cards. See a big character, picture the story, pick 1 of 5. No typing, no pinyin tables.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -25,6 +25,10 @@
   </header>
 
   <main>
+    <!-- ======================= LEVEL PICKER (filled by app.js) ======================= -->
+    <nav id="levelTabs" class="level-tabs" aria-label="Choose level"></nav>
+    <p id="levelHint" class="level-hint" hidden role="status"></p>
+
     <!-- ======================= TEST TYPE PICKER ======================= -->
     <nav class="mode-tabs" aria-label="Choose test type">
       <button type="button" class="mode-tab active" data-mode="writing" aria-pressed="true"><span class="mode-emoji">✍️</span>Writing</button>
@@ -93,7 +97,7 @@
 
   <footer class="foot">
     <p>✍️ Writing: read the character, pick its meaning.<br>👂 Sound: hear the word, pick the character. 🎤 Saying: read it out loud.<br>🎲 Random: any of the three. Wrong cards come back later!</p>
-    <p class="foot-small">V1.1 &bull; 30 words &bull; Progress is saved on this device only &bull; Voice &amp; mic need your device/browser support</p>
+    <p class="foot-small">V1.2 &bull; 4 levels &bull; 120 words &bull; Progress saved per level on this device &bull; Voice &amp; mic need your device/browser support</p>
     <button type="button" id="resetBtn" class="reset-btn">Reset my progress</button>
   </footer>
 

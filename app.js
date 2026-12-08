@@ -15,7 +15,10 @@
 /* "story" is a picture memory trick (emoji). "sound" is an English    */
 /* sound-alike — deliberately NOT pinyin letters.                      */
 /* ------------------------------------------------------------------ */
-const CARDS = [
+const LEVELS = [
+  {
+    id: 1, emoji: "🌱", short: "Must-Know", name: "Level 1 — Must-Know 30",
+    words: [
   // greetings
   { char: "好",     meaning: "Good / well",     emoji: "👍", story: "👩 Woman + 👦 Child<br>= feeling good 👍",                 sound: "HOW",            hint: "Sounds like HOW. Thumbs up 👍 = good!", category: "greetings" },
   { char: "你好",   meaning: "Hello",           emoji: "👋", story: "👉 You + 👍 Good<br>= Hello! 👋",                          sound: "NEE-HOW",        hint: "NEE = you, HOW = good. Wave 👋 as you say it!", category: "greetings" },
@@ -57,6 +60,113 @@ const CARDS = [
   { char: "今天",   meaning: "Today",           emoji: "☀️", story: "☀️📅 Sun<br>= today",                                        sound: "JEEN-TYEN",      hint: "Sun ☀️ is up NOW — JEEN-TYEN = today", category: "time" },
   { char: "明天",   meaning: "Tomorrow",        emoji: "🌅", story: "☀️🌙 Sun + moon<br>= tomorrow",                               sound: "MING-TYEN",      hint: "☀️ Sun + 🌙 moon together = tomorrow!", category: "time" },
   { char: "昨天",   meaning: "Yesterday",       emoji: "🌙", story: "🌙📅 Moon that passed<br>= yesterday",                         sound: "DZWO-TYEN",      hint: "Yesterday's moon 🌙 has gone — DZWO-TYEN = yesterday", category: "time" }
+    ]
+  },
+  {
+    id: 2, emoji: "🏠", short: "Daily Life", name: "Level 2 — Daily Life 30",
+    words: [
+      { char: "爸爸", meaning: "Dad", emoji: "👨", story: "👨 爸爸<br>= dad + dad — said twice!", sound: "BA-BA", hint: "Say BA-BA twice: 爸爸 = dad 👨", category: "family" },
+      { char: "妈妈", meaning: "Mum", emoji: "👩", story: "👩 妈妈<br>= mum + mum — said twice!", sound: "MA-MA", hint: "Say MA-MA twice: 妈妈 = mum 👩", category: "family" },
+      { char: "哥哥", meaning: "Older brother", emoji: "🧍", story: "🧍⬆️👦 Big brother", sound: "GEH-GEH", hint: "GEH-GEH — the big brother 🧍", category: "family" },
+      { char: "姐姐", meaning: "Older sister", emoji: "👩", story: "👩⬆️👧 Big sister", sound: "JIEH-JIEH", hint: "JIEH-JIEH — the big sister 👩", category: "family" },
+      { char: "弟弟", meaning: "Younger brother", emoji: "👦", story: "👦 Small brother", sound: "DEE-DEE", hint: "DEE-DEE — the little brother 👦", category: "family" },
+      { char: "妹妹", meaning: "Younger sister", emoji: "👧", story: "👧 Small sister", sound: "MAY-MAY", hint: "MAY-MAY — the little sister 👧", category: "family" },
+      { char: "老师", meaning: "Teacher", emoji: "🧑‍🏫", story: "🧑‍🏫📚 Experienced + master<br>= teacher", sound: "LAO-SHER", hint: "LAO-SHER — experienced (老) + master (师) = teacher 🧑‍🏫", category: "family" },
+      { char: "学生", meaning: "Student", emoji: "🧑", story: "🧑📚 Study + person<br>= student", sound: "SHWEH-SHENG", hint: "SHWEH (study 📚) + SHENG (person) = student", category: "family" },
+      { char: "一", meaning: "One", emoji: "1️⃣", story: "☝️ One straight line", sound: "EE", hint: "One line ☝️ = one. Say EE!", category: "numbers" },
+      { char: "二", meaning: "Two", emoji: "2️⃣", story: "✌️ Two lines", sound: "ERR", hint: "Two lines ✌️ = two", category: "numbers" },
+      { char: "三", meaning: "Three", emoji: "3️⃣", story: "〰️ Three lines", sound: "SAN", hint: "Three lines = three. Say SAN!", category: "numbers" },
+      { char: "四", meaning: "Four", emoji: "4️⃣", story: "🎁 Four — a box with lines inside", sound: "SEH", hint: "Box shape 🎁 = four. Say SEH!", category: "numbers" },
+      { char: "五", meaning: "Five", emoji: "5️⃣", story: "🖐️ Five fingers", sound: "WOO", hint: "WOO — five fingers 🖐️ up!", category: "numbers" },
+      { char: "六", meaning: "Six", emoji: "6️⃣", story: "6️⃣ Six — curls over the top", sound: "LYO", hint: "Pointy top curl = six", category: "numbers" },
+      { char: "七", meaning: "Seven", emoji: "7️⃣", story: "7️⃣ Seven — a bent hook arm", sound: "CHEE", hint: "Bent hook = seven. Say CHEE!", category: "numbers" },
+      { char: "八", meaning: "Eight", emoji: "8️⃣", story: "🎱 Eight — two strokes parting", sound: "BA", hint: "Two strokes splitting apart 🎱 = eight", category: "numbers" },
+      { char: "九", meaning: "Nine", emoji: "9️⃣", story: "9️⃣ Nine — a curling hook, like a 9", sound: "JYO", hint: "Curling hook 9️⃣ = nine", category: "numbers" },
+      { char: "十", meaning: "Ten", emoji: "🔟", story: "➕🔟 Ten — a plus cross", sound: "SHUH", hint: "Plus sign ➕ = ten!", category: "numbers" },
+      { char: "现在", meaning: "Now", emoji: "⏰", story: "⏰👇 Now — this moment", sound: "SYEN-DZAI", hint: "Clock now ⏰ — SYEN-DZAI = now", category: "time" },
+      { char: "上午", meaning: "Morning (AM)", emoji: "🌅", story: "🌅☀️ Sun up — before noon", sound: "SHANG-WOO", hint: "Up (上) + noon (午): morning before noon 🌅", category: "time" },
+      { char: "下午", meaning: "Afternoon", emoji: "🌤️", story: "🌤️⬇️ Sun going down past noon", sound: "SHYA-WOO", hint: "Down (下) + noon (午): afternoon 🌤️", category: "time" },
+      { char: "晚上", meaning: "Evening / night", emoji: "🌙", story: "🌙🌃 Evening — night time", sound: "WAN-SHANG", hint: "Late (晚) + up (上): evening 🌙", category: "time" },
+      { char: "每天", meaning: "Every day", emoji: "📅", story: "📅🔁 Every + day<br>= every day", sound: "MAY-TYEN", hint: "MAY (every 🔁) + TYEN (day 📅) = every day", category: "time" },
+      { char: "星期", meaning: "Week", emoji: "🗓️", story: "📅7️⃣ Star + period<br>= a week (7 days)", sound: "SING-CHEE", hint: "SING-CHEE = week 📅 — 7 days in a row!", category: "time" },
+      { char: "起床", meaning: "Get up", emoji: "🛏️", story: "🛏️⬆️ Rise from bed", sound: "CHEE-CHWANG", hint: "Rise (起) + bed (床): get up! 🛏️", category: "daily" },
+      { char: "上班", meaning: "Go to work", emoji: "💼", story: "💼⬆️ Up to work", sound: "SHANG-BAN", hint: "Up (上) + work (班): go to work 💼", category: "daily" },
+      { char: "回家", meaning: "Go home", emoji: "🏠", story: "↩️🏠 Return home", sound: "HWAY-JYA", hint: "Return (回) + home (家): go home 🏠", category: "daily" },
+      { char: "睡觉", meaning: "Sleep", emoji: "😴", story: "😴💤 Sleep — eyes closed", sound: "SHWAY-JYAO", hint: "SHWAY-JYAO — time to sleep 😴💤", category: "daily" },
+      { char: "忙", meaning: "Busy", emoji: "🐝", story: "🐝💨 Busy busy bee!", sound: "MANG", hint: "Busy bee 🐝 rushing: MANG = busy", category: "daily" },
+      { char: "累", meaning: "Tired", emoji: "😩", story: "😩💦 Tired — wiped out", sound: "LAY", hint: "LAY — like laying flat, you're tired 😩", category: "daily" }
+    ]
+  },
+  {
+    id: 3, emoji: "🧭", short: "Out & About", name: "Level 3 — Out & About 30",
+    words: [
+      { char: "这里", meaning: "Here", emoji: "📍", story: "📍👇 This place<br>= here", sound: "JER-LEE", hint: "JER (this 👇) + LEE (place) = here 📍", category: "places" },
+      { char: "那里", meaning: "There", emoji: "📍", story: "📍👉 That place<br>= there", sound: "NAH-LEE", hint: "NAH (that 👉) + LEE (place) = there", category: "places" },
+      { char: "左边", meaning: "Left side", emoji: "◀️", story: "◀️👈 Left — this side", sound: "DWOH-BYEN", hint: "DWOH-BYEN — left side ◀️", category: "places" },
+      { char: "右边", meaning: "Right side", emoji: "▶️", story: "▶️👉 Right — this side", sound: "YOH-BYEN", hint: "YOH-BYEN — right side ▶️", category: "places" },
+      { char: "前面", meaning: "Front / ahead", emoji: "⬆️", story: "⬆️👀 Front — ahead of you", sound: "CHYEN-MYEN", hint: "Front (前) + face (面): ahead ⬆️", category: "places" },
+      { char: "后面", meaning: "Behind / back", emoji: "⬇️", story: "👀⬇️ Behind your back", sound: "HOH-MYEN", hint: "Back (后) + face (面): behind ⬇️", category: "places" },
+      { char: "附近", meaning: "Nearby", emoji: "🏪", story: "📍🏪 Close by — nearby", sound: "FOO-JIN", hint: "FOO-JIN — near 📍 the shop nearby", category: "places" },
+      { char: "店", meaning: "Shop / store", emoji: "🏪", story: "🏪 A little house<br>= shop", sound: "DYEN", hint: "DYEN — little shop 🏪 under a roof", category: "shopping" },
+      { char: "超市", meaning: "Supermarket", emoji: "🛒", story: "🛒🛍️ Big market<br>= supermarket", sound: "CHOW-SHR", hint: "Super (超) + market (市): supermarket 🛒", category: "shopping" },
+      { char: "菜单", meaning: "Menu", emoji: "📋", story: "📋🍽️ Dish list<br>= menu", sound: "TSAI-DAN", hint: "Dish (菜) + list (单): menu 📋", category: "shopping" },
+      { char: "好吃", meaning: "Delicious", emoji: "😋", story: "👍😋 Good + eat<br>= delicious!", sound: "HAO-CHEE", hint: "好 (good 👍) + 吃 (eat 😋) = delicious!", category: "shopping" },
+      { char: "茶", meaning: "Tea", emoji: "🍵", story: "🍵🌿 Grass on top<br>= tea", sound: "CHA", hint: "CHA — tea 🍵 (grass radical on top!)", category: "shopping" },
+      { char: "咖啡", meaning: "Coffee", emoji: "☕", story: "☕ Sounds like<br>'coffee'!", sound: "KA-FEE", hint: "KA-FEE sounds just like coffee ☕", category: "shopping" },
+      { char: "面条", meaning: "Noodles", emoji: "🍜", story: "🍜 Noodle strips<br>in a bowl", sound: "MYEN-TYAO", hint: "MYEN-TYAO — noodle strips 🍜", category: "shopping" },
+      { char: "鱼", meaning: "Fish", emoji: "🐟", story: "🐟 Fish — looks like<br>a fish swimming!", sound: "YU", hint: "YU — the fish picture 🐟 is in the character!", category: "shopping" },
+      { char: "水果", meaning: "Fruit", emoji: "🍎", story: "🍎🍊 Juicy water-fruit<br>= fruit", sound: "SHWAY-GWO", hint: "Water (水) + fruit (果): fruit 🍎", category: "shopping" },
+      { char: "啤酒", meaning: "Beer", emoji: "🍺", story: "🍺🍻 Cold beer<br>on ice", sound: "PEE-JYOH", hint: "PEE-JYOH — beer 🍺 time!", category: "shopping" },
+      { char: "车", meaning: "Car", emoji: "🚗", story: "🚗 A vehicle<br>with wheels", sound: "CHER", hint: "CHER — car 🚗 (looks like a vehicle!)", category: "transport" },
+      { char: "出租车", meaning: "Taxi", emoji: "🚕", story: "🚕 Rent-a-car<br>= taxi", sound: "CHOO-DZU-CHE", hint: "CHOO-DZU (rent) + CHE (car): taxi 🚕", category: "transport" },
+      { char: "公交车", meaning: "Bus", emoji: "🚌", story: "🚌 Public car<br>= bus", sound: "GONG-JYAO-CHE", hint: "Public (公交) + car (车): bus 🚌", category: "transport" },
+      { char: "地铁", meaning: "Subway", emoji: "🚇", story: "🚇 Underground iron<br>= subway", sound: "DEE-TYEH", hint: "Ground (地) + iron (铁): subway 🚇", category: "transport" },
+      { char: "飞机", meaning: "Airplane", emoji: "✈️", story: "✈️ Fly machine<br>= airplane", sound: "FAY-JEE", hint: "Fly (飞) + machine (机): airplane ✈️", category: "transport" },
+      { char: "机场", meaning: "Airport", emoji: "🛫", story: "🛫 Machine field<br>= airport", sound: "JEE-CHANG", hint: "Machine (机) + field (场): airport 🛫", category: "transport" },
+      { char: "医生", meaning: "Doctor", emoji: "🩺", story: "🩺👨‍⚕️ Medical person<br>= doctor", sound: "EE-SHENG", hint: "EE (medical) + SHENG (person): doctor 🩺", category: "help" },
+      { char: "医院", meaning: "Hospital", emoji: "🏥", story: "🏥 Medical house<br>= hospital", sound: "EE-YWEHN", hint: "Medical (医) + house (院): hospital 🏥", category: "help" },
+      { char: "药", meaning: "Medicine", emoji: "💊", story: "💊🌿 Grass herbs<br>= medicine", sound: "YAO", hint: "YAO — medicine 💊, grass radical on top 🌿", category: "help" },
+      { char: "疼", meaning: "Hurt / painful", emoji: "😣", story: "😣💢 Ouch! It hurts", sound: "TENG", hint: "TENG — ouch 😣, it hurts there!", category: "help" },
+      { char: "需要", meaning: "Need", emoji: "🙋", story: "🙋 I need it!", sound: "SHWEE-YAO", hint: "SHWEE-YAO — you need 🙋 it", category: "help" },
+      { char: "帮助", meaning: "Help (someone)", emoji: "🤝", story: "🤝✋ Helping hand", sound: "BANG-JOO", hint: "BANG-JOO — help 🤝 each other", category: "help" },
+      { char: "可以", meaning: "Can / may", emoji: "✅", story: "✅ You can<br>= okay, allowed", sound: "KEH-EE", hint: "KEH-EE — can ✅, it's allowed!", category: "help" }
+    ]
+  },
+  {
+    id: 4, emoji: "💬", short: "Sentences", name: "Level 4 — Everyday Sentences 30",
+    words: [
+      { char: "你好吗？", meaning: "How are you?", emoji: "👋", story: "👋❓ You + good + ?<br>= How are you?", sound: "NEE-HOW-MA", hint: "你 (you) + 好 (good) + 吗 (?) — How are you? 👋", category: "greet" },
+      { char: "我很好，谢谢。", meaning: "I'm very well, thank you.", emoji: "🙂", story: "🙂🙏 Me + very good + thanks", sound: "WOR HEN HOW, SHEH-SHEH", hint: "我很 (I very) + 好 (good) + 谢谢 (thanks) 🙂", category: "greet" },
+      { char: "你叫什么名字？", meaning: "What's your name?", emoji: "🏷️", story: "🏷️❓ You called + what name?", sound: "NEE JYAO SHEN-MUH MING-DZ", hint: "你叫 (you called) + 什么 (what) + 名字 (name) 🏷️", category: "greet" },
+      { char: "你是哪里人？", meaning: "Where are you from?", emoji: "📍", story: "📍👉 You are + which-place person?", sound: "NEE SHI NAH-LEE REN", hint: "你是 (you are) + 哪里 (where) + 人 (person) 📍", category: "greet" },
+      { char: "很高兴认识你。", meaning: "Nice to meet you.", emoji: "🤝", story: "😄🤝 Very happy + know you", sound: "HEN GAO-SHING REN-SHI NEE", hint: "很 (very) + 高兴 (happy 😄) + 认识 (know) + 你 (you)", category: "greet" },
+      { char: "我想学中文。", meaning: "I want to learn Chinese.", emoji: "📚", story: "🙋📚🇨🇳 I + want + learn Chinese", sound: "WOR SHYANG SHWEH JONG-WEN", hint: "我 (I) + 想 (want) + 学 (learn) + 中文 (Chinese) 📚", category: "greet" },
+      { char: "我想喝水。", meaning: "I want to drink water.", emoji: "🥤", story: "🥤💧 I + want + drink water", sound: "WOR SHYANG HUH SHWAY", hint: "想 (want) + 喝 (drink 🥤) + 水 (water 💧)", category: "shop" },
+      { char: "我想吃饭。", meaning: "I want to eat.", emoji: "🍚", story: "🍚😋 I + want + eat food", sound: "WOR SHYANG CHEE FAN", hint: "想 (want) + 吃 (eat) + 饭 (food 🍚)", category: "shop" },
+      { char: "请给我菜单。", meaning: "Please give me the menu.", emoji: "📋", story: "🙋📋 Please + give me + menu", sound: "CHING GAY-WOH TSAI-DAN", hint: "请 (please) + 给我 (give me) + 菜单 (menu 📋)", category: "shop" },
+      { char: "这个多少钱？", meaning: "How much is this?", emoji: "🏷️", story: "👆🏷️ This + how much money?", sound: "JER-GUH DWOH-SHAO-CHYEN", hint: "这个 (this 👆) + 多少钱 (how much money 🏷️)", category: "shop" },
+      { char: "太贵了！", meaning: "Too expensive!", emoji: "💎", story: "💎😱 Too + expensive!", sound: "TAI-GWAY-LUH", hint: "太 (too 😱) + 贵 (expensive 💎) + 了 (!)", category: "shop" },
+      { char: "可以便宜吗？", meaning: "Can it be cheaper?", emoji: "🪙", story: "✅🪙 Can + cheaper?", sound: "KEH-EE PYEN-EE MA", hint: "可以 (can ✅) + 便宜 (cheap 🪙) + 吗 (?)", category: "shop" },
+      { char: "我想要这个。", meaning: "I want this one.", emoji: "👉", story: "🙋👉 I + want + this one", sound: "WOR SHYANG-YAO JER-GUH", hint: "我 (I) + 想要 (want) + 这个 (this one 👉)", category: "shop" },
+      { char: "这个真好吃！", meaning: "This is really delicious!", emoji: "😋", story: "😋👍 This + really + delicious!", sound: "JER-GUH JEN HAO-CHEE", hint: "这个 (this) + 真 (really) + 好吃 (delicious 😋)", category: "shop" },
+      { char: "请给我茶。", meaning: "Please give me tea.", emoji: "🍵", story: "🍵🙋 Please + give me + tea", sound: "CHING GAY-WOH CHA", hint: "请 (please) + 给我 (give me) + 茶 (tea 🍵)", category: "shop" },
+      { char: "洗手间在哪里？", meaning: "Where is the toilet?", emoji: "🚻", story: "🚻❓ Washroom + where?", sound: "SHEE-SHOH-JYEN DZAI NAH-LEE", hint: "洗手间 (washroom 🚻) + 在哪里 (is where?)", category: "travel" },
+      { char: "火车站在哪里？", meaning: "Where is the train station?", emoji: "🚉", story: "🚉❓ Train station + where?", sound: "HWOH-CHE JAN DZAI NAH-LEE", hint: "火车站 (train station 🚉) + 在哪里 (where?)", category: "travel" },
+      { char: "机场在哪里？", meaning: "Where is the airport?", emoji: "✈️", story: "✈️❓ Airport + where?", sound: "JEE-CHANG DZAI NAH-LEE", hint: "机场 (airport ✈️) + 在哪里 (where?)", category: "travel" },
+      { char: "我迷路了。", meaning: "I'm lost.", emoji: "🧭", story: "🧭😖 Lost my way!", sound: "WOR MEE-LOO LUH", hint: "我 (I) + 迷路 (lost way 🧭) + 了", category: "travel" },
+      { char: "请慢一点说。", meaning: "Please speak a bit slower.", emoji: "🐢", story: "🐢🗣️ Please + speak + slower", sound: "CHING MAN EE-DYEN SHWOH", hint: "请 (please) + 慢 (slow 🐢) + 一点 (a bit) + 说 (speak)", category: "travel" },
+      { char: "我听不懂。", meaning: "I don't understand (spoken).", emoji: "👂", story: "👂❌ Listen + not understand", sound: "WOR TING-BOO-DONG", hint: "我 (I) + 听 (listen 👂) + 不懂 (not understand)", category: "travel" },
+      { char: "请再说一遍。", meaning: "Please say that again.", emoji: "🔁", story: "🔁🗣️ Please say + again + one time", sound: "CHING DZAI SHWOH EE-BYEN", hint: "请 (please) + 再 (again 🔁) + 说一遍 (say one time)", category: "travel" },
+      { char: "我不知道。", meaning: "I don't know.", emoji: "🤷", story: "🤷 I + not + know", sound: "WOR BOO-JER-DAO", hint: "我 (I) + 不 (not) + 知道 (know 🤷)", category: "travel" },
+      { char: "今天是星期几？", meaning: "What day is today?", emoji: "📅", story: "📅❓ Today + is + which weekday?", sound: "JEEN-TYEN SHI SING-CHEE JEE", hint: "今天 (today) + 是 (is) + 星期几 (which weekday? 📅)", category: "daily" },
+      { char: "现在几点？", meaning: "What time is it now?", emoji: "⏰", story: "⏰❓ Now + how many o'clock?", sound: "SYEN-DZAI JEE-DYEN", hint: "现在 (now ⏰) + 几点 (how many o'clock?)", category: "daily" },
+      { char: "我们明天见。", meaning: "See you tomorrow.", emoji: "👋", story: "👋👥 We + tomorrow + meet", sound: "WOR-MEN MING-TYEN JYEN", hint: "我们 (we 👥) + 明天 (tomorrow) + 见 (meet 👋)", category: "daily" },
+      { char: "我会说一点中文。", meaning: "I can speak a little Chinese.", emoji: "🗣️", story: "🗣️🇨🇳 I + can speak + a little Chinese", sound: "WOR HWAY SHWOH EE-DYEN JONG-WEN", hint: "我会 (I can) + 说 (speak) + 一点 (a little) + 中文 🗣️", category: "daily" },
+      { char: "真的吗？", meaning: "Really?", emoji: "😲", story: "😲❓ Really — true?", sound: "JEN-DEH MA", hint: "真的 (really 😲) + 吗 (?)", category: "daily" },
+      { char: "我累了。", meaning: "I'm tired.", emoji: "😩", story: "😩🙋 I + tired", sound: "WOR LAY LUH", hint: "我 (I) + 累 (tired 😩) + 了", category: "daily" },
+      { char: "祝你好运！", meaning: "Good luck!", emoji: "🍀", story: "🍀🙌 Wish + you + good luck!", sound: "JOO-NEE HOW-YUN", hint: "祝 (wish 🙌) + 你 (you) + 好运 (good luck 🍀)", category: "daily" }
+    ]
+  }
 ];
 
 const ROUND_SIZE = 10;
@@ -176,9 +286,66 @@ function pickEffectiveMode() {
   return three[Math.floor(Math.random() * three.length)];
 }
 
+/* ---------------- levels & saved mastery ----------------
+   Pace rule: a round serves your not-yet-mastered words first,
+   so finishing a level takes a few rounds, not forever.
+   A level unlocks when every word of the previous level
+   has been answered correctly at least once. */
+let currentLevelIdx = 0;
+let levelMastered = {}; // { 1: ["好", ...], 2: [...], ... }
+try {
+  const s = JSON.parse(localStorage.getItem("haoPictureQuizLevelsV1") || "null");
+  if (s && typeof s === "object") levelMastered = s;
+} catch (e) { /* fresh start */ }
+function saveLevelProgress() {
+  try { localStorage.setItem("haoPictureQuizLevelsV1", JSON.stringify(levelMastered)); } catch (e) { /* ignore */ }
+}
+function currentPool() { return LEVELS[currentLevelIdx].words; }
+function masteredCount(idx) { return (levelMastered[LEVELS[idx].id] || []).length; }
+function isUnlocked(idx) {
+  return idx === 0 || masteredCount(idx - 1) >= LEVELS[idx - 1].words.length;
+}
+function pickRoundCards(pool) {
+  const done = new Set(levelMastered[LEVELS[currentLevelIdx].id] || []);
+  const fresh = shuffle(pool.filter(c => !done.has(c.char)));
+  const doneCards = shuffle(pool.filter(c => done.has(c.char)));
+  return [...fresh, ...doneCards].slice(0, ROUND_SIZE);
+}
+function renderLevelTabs() {
+  const wrap = $("levelTabs");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  LEVELS.forEach((lv, i) => {
+    const unlocked = isUnlocked(i);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "level-tab" + (i === currentLevelIdx ? " active" : "") + (unlocked ? "" : " locked");
+    b.innerHTML = '<span class="level-emoji">' + (unlocked ? lv.emoji : "🔒") + '</span>' +
+      '<span class="level-name">Level ' + lv.id + '<br>' + lv.short + '</span>' +
+      '<span class="level-prog">' + masteredCount(i) + '/' + lv.words.length + '</span>';
+    b.setAttribute("aria-pressed", String(i === currentLevelIdx));
+    b.addEventListener("click", () => setLevel(i));
+    wrap.appendChild(b);
+  });
+}
+function setLevel(idx) {
+  if (!isUnlocked(idx)) {
+    const prev = LEVELS[idx - 1];
+    const hint = $("levelHint");
+    hint.textContent = "🔒 Finish Level " + prev.id + " (" + prev.short + ") first — master all " +
+      prev.words.length + " words there. You're at " + masteredCount(idx - 1) + "/" + prev.words.length + ". Almost there!";
+    hint.hidden = false;
+    return;
+  }
+  $("levelHint").hidden = true;
+  currentLevelIdx = idx;
+  renderLevelTabs();
+  startRound(pickRoundCards(currentPool()));
+}
+
 function makeOptions(card) {
-  const sameGroup = shuffle(CARDS.filter(c => c !== card && c.category === card.category));
-  const others = shuffle(CARDS.filter(c => c !== card && c.category !== card.category));
+  const sameGroup = shuffle(currentPool().filter(c => c !== card && c.category === card.category));
+  const others = shuffle(currentPool().filter(c => c !== card && c.category !== card.category));
   const wrongs = [];
   sameGroup.slice(0, 2).forEach(c => wrongs.push(c));
   for (const c of others) { if (wrongs.length >= 4) break; wrongs.push(c); }
@@ -227,6 +394,7 @@ function renderCard() {
   const big = $("bigChar");
   big.textContent = isSound ? "🔊" : current.char;
   big.classList.toggle("listen-big", isSound);
+  big.classList.toggle("phrase-char", !isSound && current.char.length > 3);
   big.setAttribute("aria-label", isSound ? "Hear the word" : "Hear this Chinese word: " + current.char);
   $("tapHear").textContent = isSound
     ? "👆 Tap 🔊 to hear the word"
@@ -328,6 +496,11 @@ function finishAnswer(isCorrect, chosenOpt) {
     lifetime.bestStreak = Math.max(lifetime.bestStreak, sessionBestStreak);
     saveLifetime();
     mastered.add(current.char);
+    const lid = LEVELS[currentLevelIdx].id;
+    levelMastered[lid] = levelMastered[lid] || [];
+    if (!levelMastered[lid].includes(current.char)) levelMastered[lid].push(current.char);
+    saveLevelProgress();
+    renderLevelTabs();
     queue.shift(); // mastered — leaves the round
     fb.className = "feedback good";
     $("feedbackTitle").textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)];
@@ -373,14 +546,19 @@ function showEnd() {
   $("quizCard").hidden = true;
   const end = $("endScreen");
   end.hidden = false;
-  $("endTitle").textContent = mastered.size >= sessionGoal ? "🏆 Round complete!" : "Round finished!";
+  const lv = LEVELS[currentLevelIdx];
+  const levelDone = masteredCount(currentLevelIdx) >= lv.words.length;
+  $("endTitle").textContent = levelDone
+    ? (currentLevelIdx + 1 < LEVELS.length ? "🏆 Level " + lv.id + " complete! Next level unlocked 🔓" : "🎓 ALL LEVELS COMPLETE!")
+    : (mastered.size >= sessionGoal ? "🏆 Round complete!" : "Round finished!");
   $("endStats").textContent =
-    "You mastered " + mastered.size + " words · " + roundCorrect + " correct out of " +
-    roundQuestions + " tries · Best streak 🔥 " + sessionBestStreak;
+    "You mastered " + mastered.size + " words this round · " + roundCorrect + " correct out of " +
+    roundQuestions + " tries · Best streak 🔥 " + sessionBestStreak +
+    " · Level " + lv.id + " progress: " + masteredCount(currentLevelIdx) + "/" + lv.words.length;
 
   const grid = $("masteredGrid");
   grid.innerHTML = "";
-  CARDS.filter(c => mastered.has(c.char)).forEach(c => {
+  currentPool().filter(c => mastered.has(c.char)).forEach(c => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "mastered-item";
@@ -450,11 +628,11 @@ function setMode(m) {
 document.querySelectorAll(".mode-tab").forEach(tab => {
   tab.addEventListener("click", () => {
     setMode(tab.dataset.mode);
-    startRound(shuffle(CARDS).slice(0, ROUND_SIZE));
+    startRound(pickRoundCards(currentPool()));
   });
 });
 
-$("againBtn").addEventListener("click", () => startRound(shuffle(CARDS).slice(0, ROUND_SIZE)));
+$("againBtn").addEventListener("click", () => startRound(pickRoundCards(currentPool())));
 $("reviewBtn").addEventListener("click", () => { if (missed.length) startRound(missed); });
 
 $("resetBtn").addEventListener("click", () => {
@@ -485,4 +663,4 @@ document.addEventListener("keydown", (e) => {
 /* ---------------- go ---------------- */
 saveLifetime();
 setMode("writing"); // default: prove you can actually read the characters
-startRound(shuffle(CARDS).slice(0, ROUND_SIZE));
+setLevel(0); // start at Level 1; later levels unlock as you master each one
