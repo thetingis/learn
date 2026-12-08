@@ -1,4 +1,4 @@
-# Hao! — Chinese Picture Quiz (V1)
+# Learn Chinese With Pictures
 
 A tiny, personal web app for learning beginner Chinese **by pictures** — no pinyin
 tables, no typing. Built for one person (you), ready to host free.

@@ -1,4 +1,4 @@
-/* Hao! Chinese Picture Quiz — V1
+/* Learn Chinese With Pictures — V1.2
    How it works:
    - Big character + emoji picture story on top
    - 5 answer buttons (1 correct + 4 wrong words from the same pool)
