@@ -3,15 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FBF3E4">
+<meta name="description" content="Learn Chinese with pictures — 120 words and sentences across 4 levels. Read it, hear it, say it, then pick 1 of 5. No typing, no pinyin tables.">
 <title>Learn Chinese With Pictures</title>
-<meta name="description" content="Learn Chinese with pictures — 120 words in 4 levels. See a character, hear it, say it, pick 1 of 5. No typing, no pinyin tables.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23E63946'/%3E%3Ctext x='50' y='73' font-size='60' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'%3E%E5%A5%BD%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Learn Chinese">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#quizCard">Skip to quiz</a>
+<div class="bg-deco" aria-hidden="true"><span>学</span><span>好</span><span>中</span><span>文</span></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
 <div class="app">
 
   <header class="top">
-    <div class="logo-row">
+    <div class="brand">
       <span class="logo-char" aria-hidden="true">好</span>
       <div class="logo-text">
         <h1>Learn Chinese With Pictures</h1>
@@ -19,8 +31,9 @@
       </div>
     </div>
     <div class="stats" aria-label="Your all-time progress">
-      <span class="pill" title="Total correct answers on this device">⭐ <b id="lifetimeScore">0</b> correct</span>
-      <span class="pill" title="Best run of correct answers in a row">🔥 Best streak: <b id="lifetimeBest">0</b></span>
+      <span class="pill" title="Total correct answers on this device"><span aria-hidden="true">⭐</span> <b id="lifetimeScore">0</b> correct</span>
+      <span class="pill" title="Best run of correct answers in a row"><span aria-hidden="true">🔥</span> Best <b id="lifetimeBest">0</b></span>
+      <button type="button" id="soundBtn" class="pill pill-btn" aria-pressed="true" aria-label="Turn sound effects off">🔊 Sound</button>
     </div>
   </header>
 
@@ -31,10 +44,10 @@
 
     <!-- ======================= TEST TYPE PICKER ======================= -->
     <nav class="mode-tabs" aria-label="Choose test type">
-      <button type="button" class="mode-tab active" data-mode="writing" aria-pressed="true"><span class="mode-emoji">✍️</span>Writing</button>
-      <button type="button" class="mode-tab" data-mode="sound" aria-pressed="false"><span class="mode-emoji">👂</span>Sound</button>
-      <button type="button" class="mode-tab" data-mode="saying" aria-pressed="false"><span class="mode-emoji">🎤</span>Saying</button>
-      <button type="button" class="mode-tab" data-mode="random" aria-pressed="false"><span class="mode-emoji">🎲</span>Random</button>
+      <button type="button" class="mode-tab active" data-mode="writing" aria-pressed="true"><span class="mode-emoji" aria-hidden="true">✍️</span><span>Writing</span></button>
+      <button type="button" class="mode-tab" data-mode="sound" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">👂</span><span>Sound</span></button>
+      <button type="button" class="mode-tab" data-mode="saying" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">🎤</span><span>Saying</span></button>
+      <button type="button" class="mode-tab" data-mode="random" aria-pressed="false"><span class="mode-emoji" aria-hidden="true">🎲</span><span>Random</span></button>
     </nav>
 
     <!-- ======================= QUIZ CARD ======================= -->
@@ -43,16 +56,17 @@
         <div class="progress-track" role="progressbar" aria-label="Cards mastered this round" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar">
           <div class="progress-fill" id="progressFill"></div>
         </div>
-        <span class="progress-text" id="progressText">Mastered 0 / 10</span>
+        <span class="progress-text" id="progressText" title="Mastered this round">0 / 10</span>
         <span class="streak-chip" id="sessionStreak" title="Correct in a row right now">🔥 0</span>
       </div>
 
-      <p class="mode-chip" id="modeChip">✍️ Writing test — read the character</p>
+      <p class="mode-chip" id="modeChip">✍️ Writing test</p>
 
-      <div class="story-bubble" id="storyBubble">👩 + 👦 = 👍</div>
-
-      <button type="button" id="bigChar" class="big-char" title="Tap to hear it" aria-label="Hear this Chinese word">好</button>
-      <p class="tap-hear" id="tapHear">👆 Tap the big character to hear it</p>
+      <div class="char-stage">
+        <div class="story-bubble" id="storyBubble">👩 + 👦 = 👍</div>
+        <button type="button" id="bigChar" class="big-char" title="Tap to hear it" aria-label="Hear this Chinese word">好</button>
+        <p class="tap-hear" id="tapHear">👆 Tap the big character to hear it</p>
+      </div>
 
       <div class="action-row">
         <button type="button" id="hearBtn" class="action-btn hear">🔊 Hear it</button>
@@ -80,24 +94,31 @@
         <p class="feedback-detail" id="feedbackDetail"></p>
       </div>
 
-      <button type="button" id="nextBtn" class="next-btn" hidden>Next card →</button>
+      <button type="button" id="nextBtn" class="next-btn" hidden>Next Card →</button>
     </section>
 
     <!-- ======================= END SCREEN ======================= -->
     <section id="endScreen" class="card end" hidden aria-label="Round finished">
       <div class="end-emoji" aria-hidden="true">🏆</div>
       <h2 id="endTitle">You did it!</h2>
-      <p id="endStats"></p>
-      <p class="end-sub">Tap any card below to hear it again.</p>
+      <p id="endStats" class="end-line"></p>
+      <div class="end-grid">
+        <div class="end-stat"><span class="end-stat-num" id="endMastered">0</span><span class="end-stat-label">Words this round</span></div>
+        <div class="end-stat"><span class="end-stat-num" id="endAccuracy">0%</span><span class="end-stat-label">Accuracy</span></div>
+        <div class="end-stat"><span class="end-stat-num" id="endStreak">0</span><span class="end-stat-label">Best streak</span></div>
+      </div>
+      <p class="end-sub">Tap any word to hear it again.</p>
       <div id="masteredGrid" class="mastered-grid"></div>
-      <button type="button" id="againBtn" class="next-btn">▶ Play again — 10 new cards</button>
-      <button type="button" id="reviewBtn" class="review-btn" hidden>↩ Practice the ones I missed</button>
+      <button type="button" id="nextLevelBtn" class="next-btn level-up" hidden>▶ Start Level 2</button>
+      <button type="button" id="againBtn" class="next-btn">▶ Play Again</button>
+      <button type="button" id="reviewBtn" class="review-btn" hidden>↩ Practice Missed Words</button>
     </section>
   </main>
 
   <footer class="foot">
-    <p>✍️ Writing: read the character, pick its meaning.<br>👂 Sound: hear the word, pick the character. 🎤 Saying: read it out loud.<br>🎲 Random: any of the three. Wrong cards come back later!</p>
-    <p class="foot-small">V1.2 &bull; 4 levels &bull; 120 words &bull; Progress saved per level on this device &bull; Voice &amp; mic need your device/browser support</p>
+    <p class="foot-help">✍️ <b>Writing:</b> read it, pick the meaning · 👂 <b>Sound:</b> hear it, find the character<br>🎤 <b>Saying:</b> read it out loud · 🎲 <b>Random:</b> any of the three</p>
+    <p class="foot-keys">Keys: <kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to answer · <kbd>Enter</kbd> for next</p>
+    <p class="foot-small">V2 &bull; 4 levels &bull; 120 words &bull; Saved on this device &bull; Installable — add it to your home screen</p>
     <button type="button" id="resetBtn" class="reset-btn">Reset my progress</button>
   </footer>
 

@@ -37,6 +37,14 @@ A level unlocks when all 30 words of the level before it are mastered (saved per
 - Progress (total correct + best streak) is saved in your browser on this device
 - No account, no server, no build step — plain HTML/CSS/JS
 
+### V2 polish
+
+- Sound effects (correct / wrong / level-up) with a mute toggle, and confetti on wins
+- Celebratory end screen: words mastered, accuracy and best-streak tiles, plus a
+  **Start Level N+1** button the moment a level is complete
+- Installable app: works offline via a service worker, add it to your phone's home screen
+- Fully keyboard playable (A–E or 1–5 to answer, Enter for next)
+
 ## Run it now
 
 Just open `index.html` in your browser (double-click it), or serve the folder:
@@ -51,26 +59,29 @@ Notes:
 - 🔊 Voice uses your device's Chinese voice (`zh-CN`). Windows/Edge/Chrome usually have one.
 - 🎤 Mic check needs Chrome or Edge and a secure page (https or localhost) with mic permission.
 
-## Deploy it free (pick one, drag the `chinese-v1` folder)
+## Deploy
 
-- **Netlify Drop:** https://app.netlify.com/drop — drag the folder, done.
-- **Cloudflare Pages:** dashboard → Workers & Pages → Create → Pages → Upload assets → upload the folder.
-- **Vercel:** https://vercel.com/new → import/drag this folder as a static site.
+Live on GitHub Pages: **https://thetingis.github.io/learn/**
 
-All three give you a free `https://…` link that works on your phone too.
+The repo is `thetingis/learn`. Pushing to `main` redeploys automatically in 1–2 minutes.
+(The same folder also works on Netlify Drop, Cloudflare Pages or Vercel unchanged.)
 
 ## Files
 
 ```
 chinese-v1/
-  index.html   page structure
-  style.css    big friendly mobile-first design
-  app.js       word pool (30 cards), quiz logic, TTS, mic check, saved progress
+  index.html           page structure
+  style.css            paper & seal-ink design system
+  app.js               4 levels x 30 words, quiz logic, TTS, mic check, sounds, confetti, saved progress
+  icon.svg             app icon
+  manifest.webmanifest makes it installable on a phone home screen
+  sw.js                offline support (network-first, cache fallback)
+  robots.txt           for search engines
 ```
 
-## Ideas for V2 (later, only if V1 feels good)
+## Ideas for V3
 
 - Picture-only mode: choose the emoji picture instead of the English meaning
 - Camera mode: point at a real sign/menu, turn it into a quiz card
-- Longer sentences ("I want tea, please") built from words you already mastered
 - Daily streaks and a "words mastered" collection page
+- Hard mode: no hints at all, timed rounds

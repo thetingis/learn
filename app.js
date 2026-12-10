@@ -1,4 +1,4 @@
-/* Learn Chinese With Pictures — V1.2
+/* Learn Chinese With Pictures — V2
    How it works:
    - Big character + emoji picture story on top
    - 5 answer buttons (1 correct + 4 wrong words from the same pool)
@@ -25,7 +25,7 @@ const LEVELS = [
   { char: "谢谢",   meaning: "Thank you",       emoji: "🙏", story: "🙇‍♀️ Bow twice<br>= thank you, thank you!",                    sound: "SHEH-SHEH",      hint: "Say SHEH-SHEH twice — the same picture two times 🙏", category: "greetings" },
   { char: "再见",   meaning: "Goodbye",         emoji: "👋", story: "👋 Wave again<br>= see you again!",                        sound: "DZAI-JIEN",      hint: "Wave 👋 and say 'bye — see you AGAIN!'", category: "greetings" },
   { char: "对不起", meaning: "Sorry",           emoji: "😔", story: "🙇 Bowing low<br>= I am sorry",                            sound: "DWAY-BOO-CHEE",  hint: "Bend low 🙇 and say DWAY-BOO-CHEE — sorry!", category: "greetings" },
-  { char: "不客气", meaning: "You're welcome",  emoji: "😊", story: "👋 Wave your hand<br>= don't mention it!",                 sound: "BOO-KEH-CHEE",   hint: "Wave it away 👋 — 'don't be polite, it's nothing!'", category: "greetings" },
+  { char: "不客气", meaning: "You’re welcome",  emoji: "😊", story: "👋 Wave your hand<br>= don’t mention it!",                 sound: "BOO-KEH-CHEE",   hint: "Wave it away 👋 — 'don’t be polite, it’s nothing!'", category: "greetings" },
 
   // people
   { char: "我",     meaning: "I / me",          emoji: "👉", story: "👉 A hand pointing<br>at ME",                               sound: "WOR",            hint: "Point at yourself 👉 + say WOR", category: "people" },
@@ -129,14 +129,14 @@ const LEVELS = [
       { char: "疼", meaning: "Hurt / painful", emoji: "😣", story: "😣💢 Ouch! It hurts", sound: "TENG", hint: "TENG — ouch 😣, it hurts there!", category: "help" },
       { char: "需要", meaning: "Need", emoji: "🙋", story: "🙋 I need it!", sound: "SHWEE-YAO", hint: "SHWEE-YAO — you need 🙋 it", category: "help" },
       { char: "帮助", meaning: "Help (someone)", emoji: "🤝", story: "🤝✋ Helping hand", sound: "BANG-JOO", hint: "BANG-JOO — help 🤝 each other", category: "help" },
-      { char: "可以", meaning: "Can / may", emoji: "✅", story: "✅ You can<br>= okay, allowed", sound: "KEH-EE", hint: "KEH-EE — can ✅, it's allowed!", category: "help" }
+      { char: "可以", meaning: "Can / may", emoji: "✅", story: "✅ You can<br>= okay, allowed", sound: "KEH-EE", hint: "KEH-EE — can ✅, it’s allowed!", category: "help" }
     ]
   },
   {
     id: 4, emoji: "💬", short: "Sentences", name: "Level 4 — Everyday Sentences 30",
     words: [
       { char: "你好吗？", meaning: "How are you?", emoji: "👋", story: "👋❓ You + good + ?<br>= How are you?", sound: "NEE-HOW-MA", hint: "你 (you) + 好 (good) + 吗 (?) — How are you? 👋", category: "greet" },
-      { char: "我很好，谢谢。", meaning: "I'm very well, thank you.", emoji: "🙂", story: "🙂🙏 Me + very good + thanks", sound: "WOR HEN HOW, SHEH-SHEH", hint: "我很 (I very) + 好 (good) + 谢谢 (thanks) 🙂", category: "greet" },
+      { char: "我很好，谢谢。", meaning: "I’m very well, thank you.", emoji: "🙂", story: "🙂🙏 Me + very good + thanks", sound: "WOR HEN HOW, SHEH-SHEH", hint: "我很 (I very) + 好 (good) + 谢谢 (thanks) 🙂", category: "greet" },
       { char: "你叫什么名字？", meaning: "What's your name?", emoji: "🏷️", story: "🏷️❓ You called + what name?", sound: "NEE JYAO SHEN-MUH MING-DZ", hint: "你叫 (you called) + 什么 (what) + 名字 (name) 🏷️", category: "greet" },
       { char: "你是哪里人？", meaning: "Where are you from?", emoji: "📍", story: "📍👉 You are + which-place person?", sound: "NEE SHI NAH-LEE REN", hint: "你是 (you are) + 哪里 (where) + 人 (person) 📍", category: "greet" },
       { char: "很高兴认识你。", meaning: "Nice to meet you.", emoji: "🤝", story: "😄🤝 Very happy + know you", sound: "HEN GAO-SHING REN-SHI NEE", hint: "很 (very) + 高兴 (happy 😄) + 认识 (know) + 你 (you)", category: "greet" },
@@ -153,24 +153,24 @@ const LEVELS = [
       { char: "洗手间在哪里？", meaning: "Where is the toilet?", emoji: "🚻", story: "🚻❓ Washroom + where?", sound: "SHEE-SHOH-JYEN DZAI NAH-LEE", hint: "洗手间 (washroom 🚻) + 在哪里 (is where?)", category: "travel" },
       { char: "火车站在哪里？", meaning: "Where is the train station?", emoji: "🚉", story: "🚉❓ Train station + where?", sound: "HWOH-CHE JAN DZAI NAH-LEE", hint: "火车站 (train station 🚉) + 在哪里 (where?)", category: "travel" },
       { char: "机场在哪里？", meaning: "Where is the airport?", emoji: "✈️", story: "✈️❓ Airport + where?", sound: "JEE-CHANG DZAI NAH-LEE", hint: "机场 (airport ✈️) + 在哪里 (where?)", category: "travel" },
-      { char: "我迷路了。", meaning: "I'm lost.", emoji: "🧭", story: "🧭😖 Lost my way!", sound: "WOR MEE-LOO LUH", hint: "我 (I) + 迷路 (lost way 🧭) + 了", category: "travel" },
+      { char: "我迷路了。", meaning: "I’m lost.", emoji: "🧭", story: "🧭😖 Lost my way!", sound: "WOR MEE-LOO LUH", hint: "我 (I) + 迷路 (lost way 🧭) + 了", category: "travel" },
       { char: "请慢一点说。", meaning: "Please speak a bit slower.", emoji: "🐢", story: "🐢🗣️ Please + speak + slower", sound: "CHING MAN EE-DYEN SHWOH", hint: "请 (please) + 慢 (slow 🐢) + 一点 (a bit) + 说 (speak)", category: "travel" },
-      { char: "我听不懂。", meaning: "I don't understand (spoken).", emoji: "👂", story: "👂❌ Listen + not understand", sound: "WOR TING-BOO-DONG", hint: "我 (I) + 听 (listen 👂) + 不懂 (not understand)", category: "travel" },
+      { char: "我听不懂。", meaning: "I don’t understand (spoken).", emoji: "👂", story: "👂❌ Listen + not understand", sound: "WOR TING-BOO-DONG", hint: "我 (I) + 听 (listen 👂) + 不懂 (not understand)", category: "travel" },
       { char: "请再说一遍。", meaning: "Please say that again.", emoji: "🔁", story: "🔁🗣️ Please say + again + one time", sound: "CHING DZAI SHWOH EE-BYEN", hint: "请 (please) + 再 (again 🔁) + 说一遍 (say one time)", category: "travel" },
-      { char: "我不知道。", meaning: "I don't know.", emoji: "🤷", story: "🤷 I + not + know", sound: "WOR BOO-JER-DAO", hint: "我 (I) + 不 (not) + 知道 (know 🤷)", category: "travel" },
+      { char: "我不知道。", meaning: "I don’t know.", emoji: "🤷", story: "🤷 I + not + know", sound: "WOR BOO-JER-DAO", hint: "我 (I) + 不 (not) + 知道 (know 🤷)", category: "travel" },
       { char: "今天是星期几？", meaning: "What day is today?", emoji: "📅", story: "📅❓ Today + is + which weekday?", sound: "JEEN-TYEN SHI SING-CHEE JEE", hint: "今天 (today) + 是 (is) + 星期几 (which weekday? 📅)", category: "daily" },
       { char: "现在几点？", meaning: "What time is it now?", emoji: "⏰", story: "⏰❓ Now + how many o'clock?", sound: "SYEN-DZAI JEE-DYEN", hint: "现在 (now ⏰) + 几点 (how many o'clock?)", category: "daily" },
       { char: "我们明天见。", meaning: "See you tomorrow.", emoji: "👋", story: "👋👥 We + tomorrow + meet", sound: "WOR-MEN MING-TYEN JYEN", hint: "我们 (we 👥) + 明天 (tomorrow) + 见 (meet 👋)", category: "daily" },
       { char: "我会说一点中文。", meaning: "I can speak a little Chinese.", emoji: "🗣️", story: "🗣️🇨🇳 I + can speak + a little Chinese", sound: "WOR HWAY SHWOH EE-DYEN JONG-WEN", hint: "我会 (I can) + 说 (speak) + 一点 (a little) + 中文 🗣️", category: "daily" },
       { char: "真的吗？", meaning: "Really?", emoji: "😲", story: "😲❓ Really — true?", sound: "JEN-DEH MA", hint: "真的 (really 😲) + 吗 (?)", category: "daily" },
-      { char: "我累了。", meaning: "I'm tired.", emoji: "😩", story: "😩🙋 I + tired", sound: "WOR LAY LUH", hint: "我 (I) + 累 (tired 😩) + 了", category: "daily" },
+      { char: "我累了。", meaning: "I’m tired.", emoji: "😩", story: "😩🙋 I + tired", sound: "WOR LAY LUH", hint: "我 (I) + 累 (tired 😩) + 了", category: "daily" },
       { char: "祝你好运！", meaning: "Good luck!", emoji: "🍀", story: "🍀🙌 Wish + you + good luck!", sound: "JOO-NEE HOW-YUN", hint: "祝 (wish 🙌) + 你 (you) + 好运 (good luck 🍀)", category: "daily" }
     ]
   }
 ];
 
 const ROUND_SIZE = 10;
-const PRAISE = ["🎉 Yes! That's right!", "⭐ Correct! Great memory!", "🏆 Perfect!", "🎊 You got it!", "💪 Nice one!"];
+const PRAISE = ["🎉 Yes! That’s right!", "⭐ Correct! Great memory!", "🏆 Perfect!", "🎊 You got it!", "💪 Nice one!"];
 
 /* ---------------- helpers ---------------- */
 function shuffle(arr) {
@@ -191,6 +191,124 @@ function saveLifetime() {
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(lifetime)); } catch (e) { /* ignore */ }
   $("lifetimeScore").textContent = lifetime.correct;
   $("lifetimeBest").textContent = lifetime.bestStreak;
+}
+
+/* ---------------- sound effects (no audio files needed) ---------------- */
+let audioCtx = null;
+let soundOn = true;
+try { soundOn = localStorage.getItem("haoSoundOn") !== "off"; } catch (e) { /* default on */ }
+
+function audio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx) audioCtx = new AC();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, start, dur, type, vol) {
+  if (!soundOn) return;
+  const ctx = audio();
+  if (!ctx) return;
+  const t = ctx.currentTime + start;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq, t);
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(vol || .09, t + .02);
+  gain.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + dur + .05);
+}
+function sfxCorrect() { tone(660, 0, .12); tone(880, .09, .2); }
+function sfxWrong() { tone(220, 0, .16, "triangle", .08); tone(165, .12, .24, "triangle", .08); }
+function sfxLevelUp() { [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .13, .3)); }
+
+const soundBtn = $("soundBtn");
+function renderSoundBtn() {
+  soundBtn.textContent = soundOn ? "🔊 Sound" : "🔇 Muted";
+  soundBtn.setAttribute("aria-pressed", String(soundOn));
+  soundBtn.setAttribute("aria-label", soundOn ? "Turn sound effects off" : "Turn sound effects on");
+}
+soundBtn.addEventListener("click", () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem("haoSoundOn", soundOn ? "on" : "off"); } catch (e) { /* ignore */ }
+  renderSoundBtn();
+  if (soundOn) sfxCorrect(); // little preview
+});
+renderSoundBtn();
+
+/* ---------------- confetti ---------------- */
+const confettiCanvas = $("confetti");
+const confettiCtx = confettiCanvas.getContext("2d");
+const CONFETTI_COLORS = ["#E63946", "#FFB703", "#0FA97C", "#1173D4", "#EF476F", "#8338EC", "#FFD166"];
+let confettiParticles = [];
+let confettiRaf = null;
+
+function sizeConfetti() {
+  const dpr = window.devicePixelRatio || 1;
+  confettiCanvas.width = window.innerWidth * dpr;
+  confettiCanvas.height = window.innerHeight * dpr;
+  confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+sizeConfetti();
+window.addEventListener("resize", sizeConfetti);
+
+function burstConfetti(x, y, count, force) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  count = count || 34;
+  force = force || 1;
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = (2 + Math.random() * 5) * force;
+    confettiParticles.push({
+      x: x, y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2,
+      gy: .12 + Math.random() * .06,
+      life: 55 + Math.random() * 45,
+      age: 0,
+      size: 4 + Math.random() * 6,
+      color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - .5) * .3,
+      circle: Math.random() < .3
+    });
+  }
+  if (!confettiRaf) confettiRaf = requestAnimationFrame(confettiLoop);
+}
+
+function confettiLoop() {
+  confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  confettiParticles = confettiParticles.filter(p => p.age < p.life && p.y < window.innerHeight + 40);
+  confettiParticles.forEach(p => {
+    p.age++;
+    p.vy += p.gy;
+    p.vx *= .99;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.rot += p.vr;
+    confettiCtx.save();
+    confettiCtx.translate(p.x, p.y);
+    confettiCtx.rotate(p.rot);
+    confettiCtx.globalAlpha = Math.max(0, 1 - p.age / p.life);
+    confettiCtx.fillStyle = p.color;
+    if (p.circle) {
+      confettiCtx.beginPath();
+      confettiCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+      confettiCtx.fill();
+    } else {
+      confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+    }
+    confettiCtx.restore();
+  });
+  if (confettiParticles.length) {
+    confettiRaf = requestAnimationFrame(confettiLoop);
+  } else {
+    confettiRaf = null;
+    confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }
 }
 
 /* ---------------- speech: hear it (TTS) ---------------- */
@@ -249,8 +367,8 @@ function sayIt(onMatch) {
   };
   rec.onerror = (event) => {
     if (event.error === "not-allowed") sayResult("🎤 Mic blocked — allow the microphone, or just tap 🔊 Hear it and copy out loud.");
-    else if (event.error === "no-speech") sayResult("🎤 I didn't hear anything — tap 🔊 Hear it, then copy it!");
-    else sayResult("🎤 Couldn't hear that — tap 🔊 Hear it and copy out loud.");
+    else if (event.error === "no-speech") sayResult("🎤 I didn’t hear anything — tap 🔊 Hear it, then copy it!");
+    else sayResult("🎤 Couldn’t hear that — tap 🔊 Hear it and copy out loud.");
   };
   rec.onend = () => { btn.classList.remove("listening"); btn.textContent = "🎤 Say it"; };
   try { rec.start(); } catch (e) { /* already started */ }
@@ -276,9 +394,9 @@ const LETTERS = ["A", "B", "C", "D", "E"];
 let mode = "writing";
 let effectiveMode = "writing";
 const MODE_LABELS = {
-  writing: "✍️ Writing test — read the character",
-  sound: "👂 Sound test — listen, then find the character",
-  saying: "🎤 Saying test — read it out loud"
+  writing: "✍️ Writing · read the character",
+  sound: "👂 Sound · find the character",
+  saying: "🎤 Saying · read it out loud"
 };
 function pickEffectiveMode() {
   if (mode !== "random") return mode;
@@ -317,12 +435,18 @@ function renderLevelTabs() {
   wrap.innerHTML = "";
   LEVELS.forEach((lv, i) => {
     const unlocked = isUnlocked(i);
+    const count = masteredCount(i);
+    const done = count >= lv.words.length;
+    const pct = Math.round((count / lv.words.length) * 100);
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "level-tab" + (i === currentLevelIdx ? " active" : "") + (unlocked ? "" : " locked");
-    b.innerHTML = '<span class="level-emoji">' + (unlocked ? lv.emoji : "🔒") + '</span>' +
-      '<span class="level-name">Level ' + lv.id + '<br>' + lv.short + '</span>' +
-      '<span class="level-prog">' + masteredCount(i) + '/' + lv.words.length + '</span>';
+    b.className = "level-tab" + (i === currentLevelIdx ? " active" : "") + (unlocked ? "" : " locked") + (done ? " done" : "");
+    b.innerHTML = '<span class="level-emoji" aria-hidden="true">' + (unlocked ? lv.emoji : "🔒") + '</span>' +
+      '<span class="level-name">L' + lv.id + ' · ' + lv.short + '</span>' +
+      '<span class="level-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
+      '<span class="level-prog">' + count + '/' + lv.words.length + (done ? " ✓" : "") + '</span>' +
+      (unlocked ? "" : '<span class="sr-only"> locked</span>') +
+      (done ? '<span class="sr-only"> complete</span>' : "");
     b.setAttribute("aria-pressed", String(i === currentLevelIdx));
     b.addEventListener("click", () => setLevel(i));
     wrap.appendChild(b);
@@ -333,7 +457,7 @@ function setLevel(idx) {
     const prev = LEVELS[idx - 1];
     const hint = $("levelHint");
     hint.textContent = "🔒 Finish Level " + prev.id + " (" + prev.short + ") first — master all " +
-      prev.words.length + " words there. You're at " + masteredCount(idx - 1) + "/" + prev.words.length + ". Almost there!";
+      prev.words.length + " words there. You’re at " + masteredCount(idx - 1) + "/" + prev.words.length + ". Almost there!";
     hint.hidden = false;
     return;
   }
@@ -355,10 +479,12 @@ function makeOptions(card) {
 function updateProgress() {
   const done = mastered.size;
   $("progressFill").style.width = Math.round((done / sessionGoal) * 100) + "%";
-  $("progressText").textContent = "Mastered " + done + " / " + sessionGoal;
+  $("progressText").textContent = done + " / " + sessionGoal;
   $("progressBar").setAttribute("aria-valuemax", sessionGoal);
   $("progressBar").setAttribute("aria-valuenow", done);
-  $("sessionStreak").textContent = "🔥 " + sessionStreak;
+  const streak = $("sessionStreak");
+  streak.textContent = "🔥 " + sessionStreak;
+  streak.classList.toggle("hot", sessionStreak >= 3);
 }
 
 /* ---------------- render one card ---------------- */
@@ -373,7 +499,7 @@ function renderCard() {
   $("quizCard").hidden = false;
 
   $("modeChip").textContent = mode === "random"
-    ? "🎲 Random test · " + MODE_LABELS[effectiveMode]
+    ? "🎲 Random · " + MODE_LABELS[effectiveMode]
     : MODE_LABELS[effectiveMode];
 
   // Prompt area per test type.
@@ -509,6 +635,8 @@ function finishAnswer(isCorrect, chosenOpt) {
       "<br>" + current.story.replace(/<br>/g, " ") +
       '<br>🔊 Sounds like "<b>' + current.sound + '</b>" — say it out loud!';
     speak(current.char); // hear it right after a correct answer
+    sfxCorrect();
+    burstConfetti(window.innerWidth / 2, window.innerHeight * .32, 34, 1);
   } else {
     sessionStreak = 0;
     if (!missed.some(c => c.char === current.char)) missed.push(current);
@@ -524,17 +652,20 @@ function finishAnswer(isCorrect, chosenOpt) {
       firstLine +
       '<span class="fb-char">' + current.char + '</span> = <b>' + current.meaning + '</b> ' + current.emoji +
       "<br>💡 " + current.hint +
-      "<br>It will come back in a few cards — you've got this! 💪";
+      "<br>It will come back in a few cards — you’ve got this! 💪";
     $("hintBox").hidden = false; // show the hint after a miss
     $("hintBtn").textContent = "💡 Hint";
     $("hintBtn").setAttribute("aria-expanded", "true");
+    sfxWrong();
+    const wrongChar = current.char;
+    setTimeout(() => speak(wrongChar), 450); // hear the right one once more
   }
 
   updateProgress();
   const next = $("nextBtn");
   next.hidden = false;
-  next.textContent = queue.length === 0 ? "🏆 Finish round" : "Next card →";
-  next.focus();
+  next.textContent = queue.length === 0 ? "🏆 Finish Round" : "Next Card →";
+  next.focus({ preventScroll: true });
 }
 
 function choose(btn, opt) {
@@ -547,14 +678,23 @@ function showEnd() {
   const end = $("endScreen");
   end.hidden = false;
   const lv = LEVELS[currentLevelIdx];
-  const levelDone = masteredCount(currentLevelIdx) >= lv.words.length;
-  $("endTitle").textContent = levelDone
-    ? (currentLevelIdx + 1 < LEVELS.length ? "🏆 Level " + lv.id + " complete! Next level unlocked 🔓" : "🎓 ALL LEVELS COMPLETE!")
-    : (mastered.size >= sessionGoal ? "🏆 Round complete!" : "Round finished!");
-  $("endStats").textContent =
-    "You mastered " + mastered.size + " words this round · " + roundCorrect + " correct out of " +
-    roundQuestions + " tries · Best streak 🔥 " + sessionBestStreak +
-    " · Level " + lv.id + " progress: " + masteredCount(currentLevelIdx) + "/" + lv.words.length;
+  const count = masteredCount(currentLevelIdx);
+  const levelDone = count >= lv.words.length;
+  const allDone = levelDone && currentLevelIdx + 1 >= LEVELS.length;
+
+  $("endTitle").textContent = allDone
+    ? "All 4 levels complete!"
+    : levelDone
+      ? "Level " + lv.id + " complete!"
+      : "Round finished!";
+  $("endStats").textContent = allDone
+    ? "You mastered all " + LEVELS.reduce((n, l) => n + l.words.length, 0) + " words. 太棒了!"
+    : "Level " + lv.id + " · " + count + " of " + lv.words.length + " words mastered" +
+      (levelDone ? " · Level " + (lv.id + 1) + " unlocked 🔓" : "");
+
+  $("endMastered").textContent = mastered.size;
+  $("endAccuracy").textContent = (roundQuestions ? Math.round((roundCorrect / roundQuestions) * 100) : 0) + "%";
+  $("endStreak").textContent = sessionBestStreak;
 
   const grid = $("masteredGrid");
   grid.innerHTML = "";
@@ -570,9 +710,24 @@ function showEnd() {
   const review = $("reviewBtn");
   if (missed.length > 0 && missed.length < sessionGoal) {
     review.hidden = false;
-    review.textContent = "↩ Practice the ones I missed (" + missed.length + ")";
+    review.textContent = "↩ Practice Missed Words (" + missed.length + ")";
   } else {
     review.hidden = true;
+  }
+
+  const nextLv = $("nextLevelBtn");
+  if (levelDone && currentLevelIdx + 1 < LEVELS.length) {
+    nextLv.hidden = false;
+    nextLv.textContent = "▶ Start Level " + LEVELS[currentLevelIdx + 1].id + " — " + LEVELS[currentLevelIdx + 1].short;
+  } else {
+    nextLv.hidden = true;
+  }
+  $("againBtn").textContent = "▶ Practice Level " + lv.id + " Again";
+
+  if (levelDone) {
+    sfxLevelUp();
+    [0, 260, 520].forEach((delay, i) =>
+      setTimeout(() => burstConfetti(window.innerWidth * (.2 + i * .3), window.innerHeight * .3, 60, 1.3), delay));
   }
 }
 
@@ -586,8 +741,10 @@ function startRound(cards) {
   sessionBestStreak = 0;
   roundCorrect = 0;
   roundQuestions = 0;
+  $("levelHint").hidden = true;
   renderCard();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 }
 
 /* ---------------- wiring ---------------- */
@@ -634,6 +791,9 @@ document.querySelectorAll(".mode-tab").forEach(tab => {
 
 $("againBtn").addEventListener("click", () => startRound(pickRoundCards(currentPool())));
 $("reviewBtn").addEventListener("click", () => { if (missed.length) startRound(missed); });
+$("nextLevelBtn").addEventListener("click", () => {
+  if (currentLevelIdx + 1 < LEVELS.length) setLevel(currentLevelIdx + 1);
+});
 
 $("resetBtn").addEventListener("click", () => {
   lifetime = { correct: 0, bestStreak: 0 };
@@ -659,6 +819,11 @@ document.addEventListener("keydown", (e) => {
     $("nextBtn").click();
   }
 });
+
+/* ---------------- offline + installable ---------------- */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { /* offline mode unavailable */ }));
+}
 
 /* ---------------- go ---------------- */
 saveLifetime();

@@ -1,0 +1,13 @@
+{
+  "name": "Learn Chinese With Pictures",
+  "short_name": "Learn",
+  "description": "Picture quiz for beginner Chinese — 120 words and sentences in 4 levels.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF3E4",
+  "theme_color": "#FBF3E4",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
